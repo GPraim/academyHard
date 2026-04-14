@@ -1,11 +1,53 @@
-let num = 266219;
+/* TO DO 
+1). Переменная lang может принимать 2 значения: 'ru' 'en'.
 
-let product = 1;
+Написать условия при котором в зависимости от значения lang будут выводится дни недели на русском или английском языке. Решите задачу
 
-for (let i = 0; i < num.toString().length; i++) {
-    product *= parseInt(num.toString()[i]);
+ a) через if,
+
+ b) через switch-case
+
+ c) через многомерный массив без ифов и switch.
+
+2). У нас есть переменная namePerson. Если значение этой переменной “Артем” то вывести в консоль “директор”, если значение “Александр” 
+    то вывести в консоль “преподаватель”, с любым другим значением вывести в консоль “студент”
+
+    Решить задачу с помощью нескольких тернарных операторов, без использования if или switch
+*/
+
+// a)
+const lang = prompt("Введите язык (ru/en):");
+if (lang === 'ru') {
+    console.log("Понедельник, Вторник, Среда, Четверг, Пятница, Суббота, Воскресенье");
+} else if (lang === 'en') {
+    console.log("Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday");
+} else {
+    console.log("Неверный язык");
 }
-console.log(product);
-product = product ** 3;
-let result = product.toString().slice(0, 2);
-console.log(result);
+
+// b)
+switch (lang) {
+    case 'ru':
+        console.log("Понедельник, Вторник, Среда, Четверг, Пятница, Суббота, Воскресенье");
+        break;
+    case 'en':
+        console.log("Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday");
+        break;
+    default:
+        console.log("Неверный язык");
+}
+
+// c)
+const daysOfWeek = {
+    'ru': "Понедельник, Вторник, Среда, Четверг, Пятница, Суббота, Воскресенье",
+    'en': "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday"
+};
+console.log(daysOfWeek[lang] || "Неверный язык");
+
+// 2)
+
+const namePerson = prompt("Введите имя человека:");
+const role = namePerson === "Артем" ? "директор" :
+    namePerson === "Александр" ? "преподаватель" :
+        "студент";
+console.log(role);
